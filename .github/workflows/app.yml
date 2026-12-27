@@ -1,0 +1,14 @@
+name: app
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - run: git clone --depth 1 https://github.com/$GITHUB_REPOSITORY r && unzip -q "$(ls r/tamsang-app*.zip | tail -1)" -d a && bash a/build.sh
+        env:
+          T: ${{ github.token }}
